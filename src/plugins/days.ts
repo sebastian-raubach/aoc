@@ -16,6 +16,13 @@ export interface Year {
 }
 
 const solvedDays: Map<number, Year> = new Map([
+  [2026, {
+    totalStars: 24,
+    days: [
+      { title: 'Dusty Shed', partOne: true, partTwo: true, isVisual: false },
+      { title: 'Fulminating Farmland', partOne: true, partTwo: true, isVisual: false },
+    ],
+  }],
   [2025, {
     totalStars: 24,
     days: [

@@ -14,7 +14,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { createMultiColorGradient, VIRIDIS } from '@/plugins/color';
+  import { createMultiColorGradient, VIRIDIS } from '@/plugins/color'
   import { rotateRight } from '@/plugins/math'
   import { Position2d } from '@/plugins/types/Position2d'
 
