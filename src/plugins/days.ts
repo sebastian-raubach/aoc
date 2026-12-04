@@ -21,6 +21,8 @@ const solvedDays: Map<number, Year> = new Map([
     days: [
       { title: 'Dusty Shed', partOne: true, partTwo: true, isVisual: false },
       { title: 'Fulminating Farmland', partOne: true, partTwo: true, isVisual: false },
+      { title: 'Foggy Forest', partOne: true, partTwo: true, isVisual: true },
+      { title: 'Perilous Pier', partOne: true, partTwo: true, isVisual: true },
     ],
   }],
   [2025, {
