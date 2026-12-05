@@ -11,6 +11,28 @@
 </script>
 
 <style>
+/* Light theme code surfaces */
+:root[data-theme="light"] {
+  --code-inline-bg: #D8E0D6;
+  --code-inline-fg: #4A1535;
+  --code-inline-border: #B6C2B4;
+
+  --code-block-bg: #E2E8E0;
+  --code-block-fg: #1E272E;
+  --code-block-accent: #6D214F;
+}
+
+/* Dark theme code surfaces */
+:root[data-theme="dark"] {
+  --code-inline-bg: #1F2933;
+  --code-inline-fg: #F3D1E2;
+  --code-inline-border: #6D214F;
+
+  --code-block-bg: #19222B;
+  --code-block-fg: #E6ECEF;
+  --code-block-accent: #B33771;
+}
+
 ul {
   margin-left: 2em;
 }

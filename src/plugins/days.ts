@@ -23,6 +23,7 @@ const solvedDays: Map<number, Year> = new Map([
       { title: 'Fulminating Farmland', partOne: true, partTwo: true, isVisual: false },
       { title: 'Foggy Forest', partOne: true, partTwo: true, isVisual: true },
       { title: 'Perilous Pier', partOne: true, partTwo: true, isVisual: true },
+      { title: 'Rhythmic Factory', partOne: true, partTwo: true, isVisual: false },
     ],
   }],
   [2025, {
