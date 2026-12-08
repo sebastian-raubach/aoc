@@ -224,34 +224,3 @@
   overflow: auto;
 }
 </style>
-
-<style scoped>
-.markdown :deep(:not(pre) > code) {
-  background-color: var(--code-inline-bg);
-  color: var(--code-inline-fg);
-  border: 1px solid var(--code-inline-border);
-  border-radius: 4px;
-  /* Keep vertical padding light so it stays inside the line-height */
-  padding: 0.05em 0.35em;
-  line-height: inherit;
-  /* Keeps border and background intact if an inline snippet wraps across lines */
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-.markdown :deep(pre) {
-  background-color: var(--code-block-bg);
-  color: var(--code-block-fg);
-  border-left: 4px solid var(--code-block-accent);
-  border-radius: 6px;
-  padding: 1rem;
-  overflow-x: auto;
-}
-
-.markdown :deep(pre code) {
-  background-color: transparent;
-  color: inherit;
-  border: 0;
-  padding: 0;
-}
-</style>

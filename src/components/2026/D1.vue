@@ -14,7 +14,7 @@
     count: number
   }
 
-  const run = () => {
+  function run () {
     if (props.input) {
       const counts: Record<number, Count> = {}
       props.input.forEach((s: string) => {

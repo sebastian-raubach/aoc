@@ -24,6 +24,9 @@ const solvedDays: Map<number, Year> = new Map([
       { title: 'Foggy Forest', partOne: true, partTwo: true, isVisual: true },
       { title: 'Perilous Pier', partOne: true, partTwo: true, isVisual: true },
       { title: 'Rhythmic Factory', partOne: true, partTwo: true, isVisual: false },
+      { title: 'Obscured Airfield', partOne: true, partTwo: true, isVisual: true },
+      { title: 'Lava Flows', partOne: true, partTwo: true, isVisual: true },
+      { title: 'Word Pass', partOne: true, partTwo: true, isVisual: false },
     ],
   }],
   [2025, {

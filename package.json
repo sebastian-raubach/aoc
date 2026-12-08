@@ -8,7 +8,7 @@
     "lint": "eslint . --fix --ignore-path .gitignore"
   },
   "dependencies": {
-    "@datastructures-js/priority-queue": "^6.3.1",
+    "@datastructures-js/priority-queue": "^6.4.0",
     "@mdi/font": "7.4.47",
     "@vueuse/core": "^14.1.0",
     "core-js": "^3.37.1",

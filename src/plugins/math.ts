@@ -30,6 +30,10 @@ const rotateRight = (grid: any[][]) => {
   return result
 }
 
+const flipHorizontal = (grid: any[][]) => {
+  return grid.map(row => [...row].reverse())
+}
+
 const permutate = (inputArr: any[]) => {
   const result: any[] = []
 
@@ -88,6 +92,7 @@ export {
   mod,
   transpose,
   rotateRight,
+  flipHorizontal,
   permutate,
   lcm,
   manhattan,

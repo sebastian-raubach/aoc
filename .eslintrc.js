@@ -19,5 +19,6 @@ module.exports = {
     'vue/multi-word-component-names': 'off',
     'vue/attributes-order': 'off',
     'no-labels': 'off',
+    'complexity': 'off',
   },
 }
