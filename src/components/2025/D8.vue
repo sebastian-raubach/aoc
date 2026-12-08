@@ -67,7 +67,7 @@
 
       let round = 0
       while (round < 1000) {
-        const edge = queue.dequeue()
+        const edge = queue.dequeue()!
         iterate(edge)
 
         // Crucially, we increment the counter in ANY case, even when connecting inside a component
@@ -86,7 +86,7 @@
 
       // Part 2
       while (true) {
-        const edge = queue.dequeue()
+        const edge = queue.dequeue()!
         iterate(edge)
 
         if (new Set(groups).size === 1) {

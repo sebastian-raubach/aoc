@@ -72,7 +72,7 @@
     let current: State
     // Dijkstra AWAY!
     while (queue.size() > 0) {
-      current = queue.dequeue()
+      current = queue.dequeue()!
 
       if (current.position.x === end.x && current.position.y === end.y) {
         if (totalMinCost === 0) {
