@@ -25,52 +25,52 @@
 
   const costs: Record<string, number> = { '|': 2, '-': 3, F: 5, 7: 7, L: 11, J: 13 }
 
-  const possibleConnections: Record<Node, PossNeighbors> = {
-    '|': dir => {
-      if (dir === 'l') return []
-      if (dir === 'r') return []
-      if (dir === 'u') return ['F', '7', '|', '.']
-      if (dir === 'd') return ['L', 'J', '|', '.']
-      return []
-    },
-    '-': dir => {
-      if (dir === 'u') return []
-      if (dir === 'd') return []
-      if (dir === 'l') return ['F', 'L', '-', '.']
-      if (dir === 'r') return ['J', '7', '-', '.']
-      return []
-    },
-    F: dir => {
-      if (dir === 'u') return []
-      if (dir === 'l') return []
-      if (dir === 'd') return ['J', 'L', '|', '.']
-      if (dir === 'r') return ['J', '7', '-', '.']
-      return []
-    },
-    L: dir => {
-      if (dir === 'l') return []
-      if (dir === 'd') return []
-      if (dir === 'u') return ['F', '7', '|', '.']
-      if (dir === 'r') return ['J', '7', '-', '.']
-      return []
-    },
-    J: dir => {
-      if (dir === 'd') return []
-      if (dir === 'r') return []
-      if (dir === 'u') return ['F', '7', '|', '.']
-      if (dir === 'l') return ['L', 'F', '-', '.']
-      return []
-    },
-    7: dir => {
-      if (dir === 'r') return []
-      if (dir === 'u') return []
-      if (dir === 'd') return ['J', 'L', '|', '.']
-      if (dir === 'l') return ['L', 'F', '-', '.']
-      return []
-    },
-    '#': () => [],
-    '.': () => [],
-  }
+  // const possibleConnections: Record<Node, PossNeighbors> = {
+  //   '|': dir => {
+  //     if (dir === 'l') return []
+  //     if (dir === 'r') return []
+  //     if (dir === 'u') return ['F', '7', '|', '.']
+  //     if (dir === 'd') return ['L', 'J', '|', '.']
+  //     return []
+  //   },
+  //   '-': dir => {
+  //     if (dir === 'u') return []
+  //     if (dir === 'd') return []
+  //     if (dir === 'l') return ['F', 'L', '-', '.']
+  //     if (dir === 'r') return ['J', '7', '-', '.']
+  //     return []
+  //   },
+  //   F: dir => {
+  //     if (dir === 'u') return []
+  //     if (dir === 'l') return []
+  //     if (dir === 'd') return ['J', 'L', '|', '.']
+  //     if (dir === 'r') return ['J', '7', '-', '.']
+  //     return []
+  //   },
+  //   L: dir => {
+  //     if (dir === 'l') return []
+  //     if (dir === 'd') return []
+  //     if (dir === 'u') return ['F', '7', '|', '.']
+  //     if (dir === 'r') return ['J', '7', '-', '.']
+  //     return []
+  //   },
+  //   J: dir => {
+  //     if (dir === 'd') return []
+  //     if (dir === 'r') return []
+  //     if (dir === 'u') return ['F', '7', '|', '.']
+  //     if (dir === 'l') return ['L', 'F', '-', '.']
+  //     return []
+  //   },
+  //   7: dir => {
+  //     if (dir === 'r') return []
+  //     if (dir === 'u') return []
+  //     if (dir === 'd') return ['J', 'L', '|', '.']
+  //     if (dir === 'l') return ['L', 'F', '-', '.']
+  //     return []
+  //   },
+  //   '#': () => [],
+  //   '.': () => [],
+  // }
 
   const possibleNeighbors: Record<Node, PossNeighbors> = {
     '|': dir => {
@@ -127,7 +127,7 @@
   let width = 0
   let height = 0
   let grid: Record<string, Node> = {}
-  let start: Position2d
+  // let start: Position2d
   const options = ['F', '7', 'J', 'L', '|', '-'] as Node[]
 
   function run () {
@@ -206,77 +206,77 @@
     }
   }
 
-  function dfs (grid: Record<string, Node>, seen: Set<string>, depth: number, current: string): { grid: Record<string, Node>, path: string[] } | undefined {
-    const [x, y] = current.split('|').map(Number)
+  // function dfs (grid: Record<string, Node>, seen: Set<string>, depth: number, current: string): { grid: Record<string, Node>, path: string[] } | undefined {
+  //   const [x, y] = current.split('|').map(Number)
 
-    const allPlaced = !Object.values(grid).some(n => n === '.')
+  //   const allPlaced = !Object.values(grid).some(n => n === '.')
 
-    if (allPlaced) {
-      // Start building up the path
-      return { path: [current], grid }
-    }
+  //   if (allPlaced) {
+  //     // Start building up the path
+  //     return { path: [current], grid }
+  //   }
 
-    seen.add(current)
+  //   seen.add(current)
 
-    if (grid[current] === '.') {
-      // Check for each symbol if it can fit there
-      const valid = options.filter(o => {
-        // Each direction has to be valid
-        return Object.keys(directions).every(d => {
-          const pn = possibleNeighbors[o](d as Direction)
+  //   if (grid[current] === '.') {
+  //     // Check for each symbol if it can fit there
+  //     const valid = options.filter(o => {
+  //       // Each direction has to be valid
+  //       return Object.keys(directions).every(d => {
+  //         const pn = possibleNeighbors[o](d as Direction)
 
-          const neighbor = grid[`${x + directions[d as Direction].x}|${y + directions[d as Direction].y}`]
-          return pn.includes(neighbor)
-        })
-      })
+  //         const neighbor = grid[`${x + directions[d as Direction].x}|${y + directions[d as Direction].y}`]
+  //         return pn.includes(neighbor)
+  //       })
+  //     })
 
-      if (valid.length === 0) {
-        // No item fits, invalid solution
-        return undefined
-      }
+  //     if (valid.length === 0) {
+  //       // No item fits, invalid solution
+  //       return undefined
+  //     }
 
-      for (const v of valid) {
-        const gridCopy = JSON.parse(JSON.stringify(grid)) as Record<string, Node>
-        gridCopy[current] = v
+  //     for (const v of valid) {
+  //       const gridCopy = JSON.parse(JSON.stringify(grid)) as Record<string, Node>
+  //       gridCopy[current] = v
 
-        const dd = Object.keys(directions).map(d => {
-          const pn = possibleConnections[v](d as Direction)
+  //       const dd = Object.keys(directions).map(d => {
+  //         const pn = possibleConnections[v](d as Direction)
 
-          const key = `${x + directions[d as Direction].x}|${y + directions[d as Direction].y}`
-          const neighbor = grid[key]
-          return (grid[key] !== undefined && pn.includes(neighbor) && !seen.has(key)) ? key : undefined
-        }).filter(k => k !== undefined)
-        if (dd && dd.length > 0) {
-          const sub = dfs(gridCopy, new Set(seen), depth + 1, dd[0])
+  //         const key = `${x + directions[d as Direction].x}|${y + directions[d as Direction].y}`
+  //         const neighbor = grid[key]
+  //         return (grid[key] !== undefined && pn.includes(neighbor) && !seen.has(key)) ? key : undefined
+  //       }).filter(k => k !== undefined)
+  //       if (dd && dd.length > 0) {
+  //         const sub = dfs(gridCopy, new Set(seen), depth + 1, dd[0])
 
-          if (sub !== undefined) {
-            sub.path.push(current)
-            return sub
-          }
-        }
-      }
-    } else {
-      const v = grid[current]
+  //         if (sub !== undefined) {
+  //           sub.path.push(current)
+  //           return sub
+  //         }
+  //       }
+  //     }
+  //   } else {
+  //     const v = grid[current]
 
-      const dd = Object.keys(directions).map(d => {
-        const pn = possibleConnections[v](d as Direction)
+  //     const dd = Object.keys(directions).map(d => {
+  //       const pn = possibleConnections[v](d as Direction)
 
-        const key = `${x + directions[d as Direction].x}|${y + directions[d as Direction].y}`
-        const neighbor = grid[key]
-        return (grid[key] !== undefined && pn.includes(neighbor) && !seen.has(key)) ? key : undefined
-      }).filter(k => k !== undefined)
-      if (dd && dd.length > 0) {
-        const sub = dfs(grid, new Set(seen), depth + 1, dd[0])
+  //       const key = `${x + directions[d as Direction].x}|${y + directions[d as Direction].y}`
+  //       const neighbor = grid[key]
+  //       return (grid[key] !== undefined && pn.includes(neighbor) && !seen.has(key)) ? key : undefined
+  //     }).filter(k => k !== undefined)
+  //     if (dd && dd.length > 0) {
+  //       const sub = dfs(grid, new Set(seen), depth + 1, dd[0])
 
-        if (sub !== undefined) {
-          sub.path.push(current)
-          return sub
-        }
-      }
-    }
+  //       if (sub !== undefined) {
+  //         sub.path.push(current)
+  //         return sub
+  //       }
+  //     }
+  //   }
 
-    return undefined
-  }
+  //   return undefined
+  // }
 
   function toGrid (grid: Record<string, Node>, width: number, height: number) {
     const result = Array.from({ length: height }, () => Array(width).fill('.'))
